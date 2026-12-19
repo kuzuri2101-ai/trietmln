@@ -8386,6 +8386,965 @@ const TRIET_QUESTIONS = [
   },
   {
     "id": 211,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 1,
+    "question": "Câu 1: Cách viết nào sau đây là đúng:",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Hình thái kinh tế của xã hội"
+      },
+      {
+        "key": "B",
+        "text": "B. Hình thái xã hội"
+      },
+      {
+        "key": "C",
+        "text": "C. Hình thái kinh tế - xã hội"
+      },
+      {
+        "key": "D",
+        "text": "D. Hình thái kinh tế, xã hội"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 212,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 2,
+    "question": "Câu 2: Nhân tố quyết định xu hướng phát triển của các hình thái kinh tế - xã hội là:",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Ý thức của giai cấp nắm quyền lực nhà nước"
+      },
+      {
+        "key": "B",
+        "text": "B. Điều kiện khách quan và chủ quan của mỗi xã hội"
+      },
+      {
+        "key": "C",
+        "text": "C. Quy luật khách quan"
+      },
+      {
+        "key": "D",
+        "text": "D. Ý chí của nhân dân"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 213,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 3,
+    "question": "Câu 3: Đâu là nhận định SAI về ý thức xã hội?",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Ý thức xã hội có thể vượt trước tồn tại xã hội."
+      },
+      {
+        "key": "B",
+        "text": "B. Ý thức xã hội có tính độc lập tương đối đối với tồn tại xã hội."
+      },
+      {
+        "key": "C",
+        "text": "C. Ý thức xã hội luôn lạc hậu hơn tồn tại xã hội."
+      },
+      {
+        "key": "D",
+        "text": "D. Ý thức xã hội có thể tác động trở lại tồn tại xã hội."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 214,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 4,
+    "question": "Câu 4: Sau khi học xong lý thuyết về hình thái kinh tế - xã hội do C. Mác đề xướng, em hãy cho biết lý thuyết hình thái kinh tế - xã hội đã khắc phục được những hạn chế cơ bản nào trong các quan niệm về xã hội đã từng có trước đây?",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Quan niệm duy tâm và tôn giáo"
+      },
+      {
+        "key": "B",
+        "text": "B. Quan niệm trừu tượng, duy vật tầm thường và phi lịch sử"
+      },
+      {
+        "key": "C",
+        "text": "C. Quan niệm duy tâm khách quan và tôn giáo, huyền thoại"
+      },
+      {
+        "key": "D",
+        "text": "D. Quan niệm siêu hình và duy tâm, tôn giáo"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 215,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 5,
+    "question": "Câu 5: Theo quan điểm duy vật lịch sử, yếu tố cơ bản nhất tạo thành điều kiện sinh hoạt vật chất của xã hội là các yếu tố thuộc về:",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Phương thức sản xuất ra của cải vật chất"
+      },
+      {
+        "key": "B",
+        "text": "B. Không có yếu tố nào là cơ bản nhất mà tùy thuộc các điều kiện lịch sử cụ thể khác nhau"
+      },
+      {
+        "key": "C",
+        "text": "C. Điều kiện dân cư"
+      },
+      {
+        "key": "D",
+        "text": "D. Điều kiện tự nhiên"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 216,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 6,
+    "question": "Câu 6: Mối quan hệ giữa ý thức xã hội và ý thức cá nhân là biểu thị của mối quan hệ:",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Nội dung và hình thức"
+      },
+      {
+        "key": "B",
+        "text": "B. Bản chất và hiện tượng"
+      },
+      {
+        "key": "C",
+        "text": "C. Cái chung và cái riêng"
+      },
+      {
+        "key": "D",
+        "text": "D. Cái chung và cái đơn nhất"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 217,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 7,
+    "question": "Câu 7: Quá trình 'lịch sử - tự nhiên' của sự phát triển các hình thái kinh tế - xã hội là quá trình phát triển theo:",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Ý niệm tuyệt đối"
+      },
+      {
+        "key": "B",
+        "text": "B. Ý muốn chủ quan của con người"
+      },
+      {
+        "key": "C",
+        "text": "C. Quy luật tự nhiên"
+      },
+      {
+        "key": "D",
+        "text": "D. Quy luật khách quan của xã hội"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 218,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 8,
+    "question": "Câu 8: Trong các hình thái ý thức xã hội sau, hình thái ý thức xã hội nào tác động đến kinh tế một cách trực tiếp:",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Ý thức đạo đức"
+      },
+      {
+        "key": "B",
+        "text": "B. Ý thức pháp quyền"
+      },
+      {
+        "key": "C",
+        "text": "C. Ý thức chính trị"
+      },
+      {
+        "key": "D",
+        "text": "D. Ý thức thẩm mỹ"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 219,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 9,
+    "question": "Câu 9: Ý thức xã hội gồm các hình thái ý thức xã hội cơ bản nào sau đây?",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Ý thức chính trị, ý thức pháp quyền, ý thức đạo đức, ý thức thẩm mỹ, ý thức tôn giáo, ý thức khoa học, ý thức triết học."
+      },
+      {
+        "key": "B",
+        "text": "B. Ý thức chính trị, ý thức pháp quyền, ý thức văn hóa, ý thức môi trường, ý thức tôn giáo, ý thức khoa học, ý thức triết học."
+      },
+      {
+        "key": "C",
+        "text": "C. Ý thức chính trị, ý thức pháp quyền, ý thức đạo đức, ý thức dân tộc, ý thức tôn giáo, ý thức khoa học, ý thức triết học."
+      },
+      {
+        "key": "D",
+        "text": "D. Ý thức chính trị, ý thức pháp quyền, ý thức đạo đức, ý thức văn hóa, ý thức tôn giáo, ý thức khoa học, ý thức triết học."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 220,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 10,
+    "question": "Câu 10: C. Mác dự báo tri thức trở thành lực lượng sản xuất trực tiếp hiện nay đang được thực tiễn của cuộc cách mạng chuyển đổi số, thời đại trí tuệ nhân tạo xác nhận tính đúng đắn. Điều này thể hiện:",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Ý thức xã hội thường lạc hậu hơn tồn tại xã hội"
+      },
+      {
+        "key": "B",
+        "text": "B. Ý thức xã hội có tính kế thừa tồn tại xã hội"
+      },
+      {
+        "key": "C",
+        "text": "C. Ý thức xã hội có thể vượt trước tồn tại xã hội"
+      },
+      {
+        "key": "D",
+        "text": "D. Ý thức xã hội tác động trở lại tồn tại xã hội"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 221,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 11,
+    "question": "Câu 11: Lựa chọn phương án đúng theo quan điểm triết học Mác - Lênin về đặc điểm tâm lý xã hội:",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Tâm lý xã hội là sự phản ánh gián tiếp có tính tự phát thường ghi lại những mặt bề ngoài tồn tại xã hội."
+      },
+      {
+        "key": "B",
+        "text": "B. Tâm lý xã hội mang tính phong phú và phức tạp, nhưng không tuân theo các quy luật tâm lý."
+      },
+      {
+        "key": "C",
+        "text": "C. Tâm lý xã hội không có vai trò quan trọng trong ý thức xã hội."
+      },
+      {
+        "key": "D",
+        "text": "D. Tâm lý xã hội là sự phản ánh một cách trực tiếp và tự phát những điều kiện sinh hoạt hàng ngày của con người, nên nó chỉ ghi lại những gì dễ thấy, những gì nằm trên bề mặt của tồn tại xã hội"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 222,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 12,
+    "question": "Câu 12: Lý luận hình thái kinh tế - xã hội là cơ sở khoa học để:",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Giải thích đầy đủ mọi hiện tượng xã hội."
+      },
+      {
+        "key": "B",
+        "text": "B. Xác lập phương pháp luận khoa học chung nhất để giải thích các hiện tượng xã hội."
+      },
+      {
+        "key": "C",
+        "text": "C. Xác lập phương pháp luận chung ở tầm 'duy nhất khoa học' cho mọi quá trình nghiên cứu."
+      },
+      {
+        "key": "D",
+        "text": "D. Giải thích chính xác và đầy đủ mọi hiện tượng xã hội"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 223,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 13,
+    "question": "Câu 13: Theo C.Mác, về đại thể, quá trình phát triển tuần tự của xã hội loài người đã lần lượt trải qua các phương thức sản xuất:",
+    "type": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Nguyên thủy, Á châu, cổ đại, phong kiến và tư sản hiện đại"
+      },
+      {
+        "key": "B",
+        "text": "B. Á châu, cổ đại, phong kiến và tư sản hiện đại"
+      },
+      {
+        "key": "C",
+        "text": "C. Nô lệ, phong kiến, tư sản và xã hội chủ nghĩa"
+      },
+      {
+        "key": "D",
+        "text": "D. Cộng sản nguyên thủy, chiếm hữu nô lệ, phong kiến, tư sản chủ nghĩa và cộng sản chủ nghĩa"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 224,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 14,
+    "question": "Câu 14: Khái niệm ý thức xã hội dùng để chỉ:\n\n (Chọn 2 đáp án trả lời đúng)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Được nảy sinh từ tồn tại xã hội và phản ánh tồn tại xã hội trong những giai đoạn nhất định"
+      },
+      {
+        "key": "B",
+        "text": "B. Phương diện sinh hoạt vật chất của xã hội"
+      },
+      {
+        "key": "C",
+        "text": "C. Những đặc trưng về tâm lý, tính cách của một cộng đồng dân tộc"
+      },
+      {
+        "key": "D",
+        "text": "D. Phương diện sinh hoạt tinh thần của đời sống xã hội"
+      }
+    ],
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 225,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 15,
+    "question": "Câu 15: Các yếu tố cấu thành tồn tại xã hội bao gồm: \n\n(Chọn 2 đáp án trả lời đúng)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Phương thức sản xuất"
+      },
+      {
+        "key": "B",
+        "text": "B. Điều kiện tự nhiên - hoàn cảnh địa lý"
+      },
+      {
+        "key": "C",
+        "text": "C. Lực lượng sản xuất"
+      },
+      {
+        "key": "D",
+        "text": "D. Kiến trúc thượng tầng"
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 226,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 16,
+    "question": "Câu 16: Các tính chất nào sau đây biểu hiện tính độc lập tương đối của ý thức xã hội.\n\n (Chọn 2 đáp án trả lời đúng)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Tính lệ thuộc"
+      },
+      {
+        "key": "B",
+        "text": "B. Tính lạc hậu"
+      },
+      {
+        "key": "C",
+        "text": "C. Tính tích cực sáng tạo"
+      },
+      {
+        "key": "D",
+        "text": "D. Tính kế thừa"
+      }
+    ],
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 227,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 17,
+    "question": "Câu 17: Theo quan điểm triết học của Mác - Lênin, lựa chọn phương án đúng về đặc điểm hệ tư tưởng.\n\n (Chọn 2 đáp án trả lời đúng)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Hệ tư tưởng là hệ thống những quan điểm, hệ thống hóa, khái quát hóa các kinh nghiệm xã hội để hình thành nên những quan điểm, những tư tưởng về chính trị, pháp luật, triết học, đạo đức"
+      },
+      {
+        "key": "B",
+        "text": "B. Tất cả hệ tư tưởng đều là hệ tư tưởng khoa học"
+      },
+      {
+        "key": "C",
+        "text": "C. Hệ tư tưởng không ảnh hưởng đến sự phát triển của khoa học. Hệ tư tưởng ra đời trực tiếp từ tâm lý xã hội, là sự cô đọng của tâm lý xã hội"
+      },
+      {
+        "key": "D",
+        "text": "D. Hệ tư tưởng là giai đoạn phát triển cao hơn của ý thức xã hội, là sự nhận thức lý luận về tồn tại xã hội."
+      }
+    ],
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 228,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 18,
+    "question": "Câu 18: Lựa chọn 2 đáp án để hoàn thiện định nghĩa về kiến trúc thượng tầng là? \n\n(Sinh viên chọn 2 phương án đúng nhất)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Hệ tư tưởng của giai cấp thống trị"
+      },
+      {
+        "key": "B",
+        "text": "B. Toàn bộ những thiết chế xã hội tương ứng"
+      },
+      {
+        "key": "C",
+        "text": "C. Toàn bộ những quan điểm chính trị, pháp quyền, đạo đức, triết học, tôn giáo"
+      },
+      {
+        "key": "D",
+        "text": "D. Toàn bộ những quan điểm của xã hội"
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 229,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 19,
+    "question": "Câu 19: Đặc điểm của ý thức xã hội thông thường. \n\n(Chọn 2 đáp án trả lời đúng)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Phản ánh trực tiếp đời sống hàng ngày"
+      },
+      {
+        "key": "B",
+        "text": "B. Có tính chỉnh thể, hệ thống"
+      },
+      {
+        "key": "C",
+        "text": "C. Rất phong phú sinh động"
+      },
+      {
+        "key": "D",
+        "text": "D. Phản ánh gián tiếp hiện thực và rất phong phú sinh động"
+      }
+    ],
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 230,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 20,
+    "question": "Câu 20: Thực chất của việc bỏ qua giai đoạn phát triển tư bản chủ nghĩa ở nước ta là gì? \n\n(Sinh viên chọn 2 phương án đúng nhất)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Bỏ qua các giai đoạn phát triển tuần tự như các nước tư bản chủ nghĩa Tây Âu"
+      },
+      {
+        "key": "B",
+        "text": "B. Bỏ qua lực lượng sản xuất, quan hệ sản xuất và kiến trúc thượng tầng tư bản chủ nghĩa"
+      },
+      {
+        "key": "C",
+        "text": "C. Bỏ qua sự thống trị của cơ sở hạ tầng và kiến trúc thượng tầng tư bản chủ nghĩa"
+      },
+      {
+        "key": "D",
+        "text": "D. Bỏ qua toàn bộ hệ thống kinh tế tư bản chủ nghĩa"
+      }
+    ],
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 231,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 21,
+    "question": "Câu 21: Trong thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam hiện nay, vẫn tồn tại tư tưởng trọng nam khinh nữ - tư tưởng đặc trưng của thời kỳ phong kiến. Điều này là do: \n\n(Chọn hai đáp án trả lời)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Do sự tác động lẫn nhau của các hình thái ý thức xã hội"
+      },
+      {
+        "key": "B",
+        "text": "B. Do sức mạnh của thói quen, tập quán, truyền thống"
+      },
+      {
+        "key": "C",
+        "text": "C. Do điều kiện tồn tại xã hội phát triển quá nhanh"
+      },
+      {
+        "key": "D",
+        "text": "D. Do tính bảo thủ của hình thái ý thức đạo đức"
+      }
+    ],
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 232,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 22,
+    "question": "Câu 22: Theo quan điểm của chủ nghĩa duy vật lịch sử, nguyên nhân tính lạc hậu của ý thức xã hội? \n\n(Chọn 2 đáp án trả lời đúng)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Do ý thức xã hội có tính kế thừa"
+      },
+      {
+        "key": "B",
+        "text": "B. Do ý thức xã hội không phản ánh kịp sự phát triển của cuộc sống"
+      },
+      {
+        "key": "C",
+        "text": "C. Do ý thức xã hội phản ánh trực tiếp tồn tại xã hội"
+      },
+      {
+        "key": "D",
+        "text": "D. Do ý thức của tâm lý xã hội"
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 233,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 23,
+    "question": "Câu 23: Mỗi hình thái kinh tế - xã hội đều được cấu thành từ các nhân tố.\n\n (Chọn 2 phương án trả lời đúng):",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Lực lượng sản xuất"
+      },
+      {
+        "key": "B",
+        "text": "B. Phương thức sản xuất"
+      },
+      {
+        "key": "C",
+        "text": "C. Quan hệ kinh tế"
+      },
+      {
+        "key": "D",
+        "text": "D. Kiến trúc thượng tầng."
+      }
+    ],
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 234,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 24,
+    "question": "Câu 24: Muốn nhận thức và cải tạo xã hội cũ, xây dựng xã hội mới phải tác động vào những yếu tố nào? \n\n(Chọn 2 đáp án trả lời đúng):",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Quan hệ xã hội"
+      },
+      {
+        "key": "B",
+        "text": "B. Tồn tại xã hội"
+      },
+      {
+        "key": "C",
+        "text": "C. Kiến trúc thượng tầng"
+      },
+      {
+        "key": "D",
+        "text": "D. Phương thức sản xuất"
+      }
+    ],
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 235,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 25,
+    "question": "Câu 25: Lựa chọn phương án SAI về vai trò của tồn tại xã hội trong quan hệ biện chứng với ý thức xã hội theo quan điểm của chủ nghĩa Mác - Lênin: \n\n(Chọn 2 phương án trả lời SAI)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Tồn tại xã hội có vai trò quyết định đối với các hình thái ý thức xã hội một cách đơn giản, trực tiếp, không qua các khâu trung gian."
+      },
+      {
+        "key": "B",
+        "text": "B. Ý thức xã hội không phụ thuộc một cách thụ động vào tồn tại xã hội."
+      },
+      {
+        "key": "C",
+        "text": "C. Tồn tại xã hội quyết định ý thức xã hội."
+      },
+      {
+        "key": "D",
+        "text": "D. Khi tồn tại xã hội đã thay đổi thì toàn bộ các yếu tố cấu thành ý thức xã hội biến đổi ngay lập tức."
+      }
+    ],
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 236,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 26,
+    "question": "Câu 26: C. Mác viết: 'Tôi coi sự phát triển của những hình thái kinh tế - xã hội là một quá trình lịch sử - tự nhiên', theo nghĩa:\n\n (Chọn 2 đáp án trả lời đúng)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Sự phát triển của các hình thái kinh tế - xã hội ngoài tuân theo ý chí của lãnh tụ"
+      },
+      {
+        "key": "B",
+        "text": "B. Sự phát triển của các hình thái kinh tế - xã hội tuân theo các quy luật chung"
+      },
+      {
+        "key": "C",
+        "text": "C. Sự phát triển của các hình thái kinh tế - xã hội tuân theo quy luật khách quan của xã hội"
+      },
+      {
+        "key": "D",
+        "text": "D. Sự phát triển của các hình thái kinh tế - xã hội cũng giống như sự phát triển của tự nhiên không phụ thuộc vào ý muốn chủ quan của con người"
+      }
+    ],
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 237,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 27,
+    "question": "Câu 27: Nguồn gốc kinh tế của sự vận động và phát triển của hình thái kinh tế - xã hội? Chọn phán đoán sai: \n\n(Chọn 3 phán đoán trả lời sai)",
+    "type": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "A. Sự tăng lên không ngừng của năng suất lao động"
+      },
+      {
+        "key": "B",
+        "text": "B. Mâu thuẫn giai cấp trong xã hội có giai cấp"
+      },
+      {
+        "key": "C",
+        "text": "C. Mâu thuẫn giữa lực lượng sản xuất với quan hệ sản xuất"
+      },
+      {
+        "key": "D",
+        "text": "D. Ý muốn của các vĩ nhân, lãnh tụ"
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": ""
+  },
+  {
+    "id": 238,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 28,
+    "question": "Câu 28: Kéo thả đáp án đúng vào chỗ trống: 'Hình thái kinh tế - xã hội là một phạm trù của chủ nghĩa duy vật lịch sử dùng để chỉ xã hội ở từng giai đoạn lịch sử nhất định, với một kiểu ______ đặc trưng cho xã hội đó, phù hợp với một trình độ nhất định của lực lượng sản xuất, và với một kiểu kiến trúc thượng tầng tương ứng được xây dựng trên những quan hệ sản xuất đó'",
+    "type": "matching",
+    "options": [],
+    "correct": [
+      "0:M4"
+    ],
+    "explanation": "",
+    "matching_items": [
+      {
+        "text": "Kéo thả đáp án đúng vào chỗ trống: 'Hình thái kinh tế - xã hội là một phạm trù của chủ nghĩa duy vật lịch sử dùng để chỉ xã hội ở từng giai đoạn lịch sử nhất định, với một kiểu ______ đặc trưng cho xã hội đó, phù hợp với một trình độ nhất định của lực lượng sản xuất, và với một kiểu kiến trúc thượng tầng tương ứng được xây dựng trên những quan hệ sản xuất đó'",
+        "answer": "Quan hệ sản xuất"
+      }
+    ],
+    "matching_options": [
+      {
+        "key": "M1",
+        "text": "Phát triển từ từ"
+      },
+      {
+        "key": "M2",
+        "text": "Phát triển nhảy vọt"
+      },
+      {
+        "key": "M3",
+        "text": "Phát triển"
+      },
+      {
+        "key": "M4",
+        "text": "Quan hệ sản xuất"
+      },
+      {
+        "key": "M5",
+        "text": "Phát triển tuần tự"
+      },
+      {
+        "key": "M6",
+        "text": "Phát triển rút ngắn"
+      }
+    ],
+    "matching_reuse": true
+  },
+  {
+    "id": 239,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 29,
+    "question": "Câu 29: Kéo thả đáp án đúng vào chỗ trống trong câu sau: 'Quá trình lịch sử - tự nhiên của sự phát triển xã hội chẳng những diễn ra bằng con đường ______ mà còn bao hàm cả sự bỏ qua trong những điều kiện lịch sử nhất định, hoặc một vài hình thái kinh tế - xã hội nhất định'",
+    "type": "matching",
+    "options": [],
+    "correct": [
+      "0:M4"
+    ],
+    "explanation": "",
+    "matching_items": [
+      {
+        "text": "Kéo thả đáp án đúng vào chỗ trống trong câu sau: 'Quá trình lịch sử - tự nhiên của sự phát triển xã hội chẳng những diễn ra bằng con đường ______ mà còn bao hàm cả sự bỏ qua trong những điều kiện lịch sử nhất định, hoặc một vài hình thái kinh tế - xã hội nhất định'",
+        "answer": "Phát triển tuần tự"
+      }
+    ],
+    "matching_options": [
+      {
+        "key": "M1",
+        "text": "Phát triển từ từ"
+      },
+      {
+        "key": "M2",
+        "text": "Phát triển nhảy vọt"
+      },
+      {
+        "key": "M3",
+        "text": "Phát triển"
+      },
+      {
+        "key": "M4",
+        "text": "Phát triển tuần tự"
+      },
+      {
+        "key": "M5",
+        "text": "Phát triển rút ngắn"
+      }
+    ],
+    "matching_reuse": true
+  },
+  {
+    "id": 240,
+    "lesson_code": "Bài 8",
+    "lesson_title": "HÌNH THÁI KINH TẾ - XÃ HỘI",
+    "num": 30,
+    "question": "Câu 30: Kéo thả đáp án đúng vào chỗ trống để hoàn thiện khẳng định sau của Mác: 'Sự phát triển của các hình thái kinh tế - xã hội là một quá trình ______.'",
+    "type": "matching",
+    "options": [],
+    "correct": [
+      "0:M5"
+    ],
+    "explanation": "",
+    "matching_items": [
+      {
+        "text": "Kéo thả đáp án đúng vào chỗ trống để hoàn thiện khẳng định sau của Mác: 'Sự phát triển của các hình thái kinh tế - xã hội là một quá trình ______.'",
+        "answer": "Lịch sử - tự nhiên"
+      }
+    ],
+    "matching_options": [
+      {
+        "key": "M1",
+        "text": "Lịch sử tất yếu theo quy luật"
+      },
+      {
+        "key": "M2",
+        "text": "Lịch sử của các nước châu Âu"
+      },
+      {
+        "key": "M3",
+        "text": "Lịch sử của các dân tộc"
+      },
+      {
+        "key": "M4",
+        "text": "Lịch sử khách quan"
+      },
+      {
+        "key": "M5",
+        "text": "Lịch sử - tự nhiên"
+      },
+      {
+        "key": "M6",
+        "text": "Lịch sử đi lên"
+      }
+    ],
+    "matching_reuse": true
+  },
+  {
+    "id": 241,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 1,
@@ -8422,7 +9381,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 212,
+    "id": 242,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 2,
@@ -8460,7 +9419,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 213,
+    "id": 243,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 3,
@@ -8498,7 +9457,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 214,
+    "id": 244,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 4,
@@ -8535,7 +9494,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 215,
+    "id": 245,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 5,
@@ -8572,7 +9531,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 216,
+    "id": 246,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 6,
@@ -8623,7 +9582,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 217,
+    "id": 247,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 7,
@@ -8662,7 +9621,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 218,
+    "id": 248,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 8,
@@ -8699,7 +9658,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 219,
+    "id": 249,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 9,
@@ -8736,7 +9695,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 220,
+    "id": 250,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 10,
@@ -8773,7 +9732,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 221,
+    "id": 251,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 11,
@@ -8810,7 +9769,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 222,
+    "id": 252,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 12,
@@ -8848,7 +9807,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 223,
+    "id": 253,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 13,
@@ -8885,7 +9844,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 224,
+    "id": 254,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 14,
@@ -8966,7 +9925,7 @@ const TRIET_QUESTIONS = [
     "matching_reuse": true
   },
   {
-    "id": 225,
+    "id": 255,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 15,
@@ -9003,7 +9962,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 226,
+    "id": 256,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 16,
@@ -9040,7 +9999,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 227,
+    "id": 257,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 17,
@@ -9091,7 +10050,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 228,
+    "id": 258,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 18,
@@ -9129,7 +10088,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 229,
+    "id": 259,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 19,
@@ -9168,7 +10127,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 230,
+    "id": 260,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 20,
@@ -9236,7 +10195,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 231,
+    "id": 261,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 21,
@@ -9274,7 +10233,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 232,
+    "id": 262,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 22,
@@ -9343,7 +10302,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 233,
+    "id": 263,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 23,
@@ -9403,7 +10362,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 234,
+    "id": 264,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 24,
@@ -9440,7 +10399,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 235,
+    "id": 265,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 25,
@@ -9478,7 +10437,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 236,
+    "id": 266,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 26,
@@ -9515,7 +10474,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 237,
+    "id": 267,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 27,
@@ -9553,7 +10512,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 238,
+    "id": 268,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 28,
@@ -9590,7 +10549,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 239,
+    "id": 269,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 29,
@@ -9629,7 +10588,7 @@ const TRIET_QUESTIONS = [
     ]
   },
   {
-    "id": 240,
+    "id": 270,
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 30,
