@@ -946,7 +946,7 @@
     "lesson_code": "Bài 1",
     "lesson_title": "Triết học và vai trò trong đời sống xã hội",
     "num": 25,
-    "question": "Gh?p c?c n?i dung v?i vai tr? t??ng ?ng c?a tri?t h?c M?c - L?nin:",
+    "question": "Ghép các nội dung sau vào cột tương ứng:",
     "type": "matching",
     "options": [
       {
@@ -989,11 +989,11 @@
     "matching_options": [
       {
         "key": "M1",
-        "text": "Cột 1"
+        "text": "Cột 1: Triết học Mác - Lênin là cơ sở lý luận khoa học"
       },
       {
         "key": "M2",
-        "text": "Cột 2"
+        "text": "Cột 2: Triết học Mác - Lênin là thế giới quan, phương pháp luận khoa học và cách mạng"
       }
     ],
     "matching_reuse": true
