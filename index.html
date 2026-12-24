@@ -321,7 +321,7 @@
           </button>
           <button id="reviewIntensiveTab" onclick="app.switchReviewMode('intensive')" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition">
             <span class="flex items-center justify-between gap-2"><span><i class="fa-solid fa-bullseye mr-2"></i>Ôn kĩ</span><span id="reviewIntensiveCount" class="text-xs">0</span></span>
-            <span class="block text-xs font-normal opacity-75 mt-1">Giữ lại câu sai từ 3 lần</span>
+            <span class="block text-xs font-normal opacity-75 mt-1">Giữ lại câu sai từ 2 lần</span>
           </button>
         </nav>
         <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm min-h-64">
@@ -862,7 +862,7 @@
             stats.wrongQuestions.push(qId);
           }
           stats.wrongAttempts[qId] = (stats.wrongAttempts[qId] || 0) + 1;
-          if (stats.wrongAttempts[qId] >= 3 && !stats.intensiveQuestions.includes(qId)) {
+          if (stats.wrongAttempts[qId] >= 2 && !stats.intensiveQuestions.includes(qId)) {
             stats.intensiveQuestions.push(qId);
           }
         } else {
@@ -940,7 +940,7 @@
         document.getElementById('reviewIntensiveTab').className = isIntensive ? tabActive : tabIdle;
         document.getElementById('reviewHubTitle').innerText = isIntensive ? 'Ôn kĩ' : 'Luyện lại câu sai';
         document.getElementById('reviewHubDescription').innerText = isIntensive
-          ? 'Các câu bạn đã làm sai ít nhất 3 lần. Câu vẫn ở đây dù bạn trả lời đúng, để bạn có thể tập trung ôn những câu khó nhất.'
+          ? 'Các câu bạn đã làm sai ít nhất 2 lần. Câu vẫn ở đây dù bạn trả lời đúng, để bạn có thể tập trung ôn những câu khó nhất.'
           : 'Gồm câu làm sai trong phần ôn theo từng bài và thi thử tổng hợp. Trả lời đúng trong mục này sẽ gỡ câu khỏi danh sách.';
         document.getElementById('reviewHubSummary').innerText = ids.length
           ? `${ids.length} câu đang chờ ôn${isIntensive ? ` · ưu tiên theo số lần sai (cao nhất: ${Math.max(...ids.map(id => counts[id] || 0))} lần)` : ''}`
