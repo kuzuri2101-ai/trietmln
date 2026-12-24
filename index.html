@@ -1171,7 +1171,7 @@
           const assigned = new Map(currentAns.map(answer => answer.split(':')).map(([index, key]) => [Number(index), key]));
           const itemCard = (item, index, key) => {
             const chosen = assigned.get(index);
-            const expected = q.matching_options.find(option => option.text === item.answer)?.key;
+            const expected = q.matching_options.find(option => option.text === item.answer || option.text.startsWith(`${item.answer}:`))?.key;
             const resultClass = checked && chosen ? (chosen === expected ? 'border-emerald-400 bg-emerald-50' : 'border-rose-400 bg-rose-50') : 'border-slate-200 bg-white';
             return `<div draggable="${!isExamDone}" ondragstart="app.dragColumnItem(event,${index})" onclick="app.chooseColumnItem(${index})" class="rounded-lg border ${resultClass} p-3 text-sm text-slate-800 shadow-sm ${isExamDone ? '' : 'cursor-grab active:cursor-grabbing'}">${item.text}</div>`;
           };
@@ -1330,7 +1330,7 @@
         const userChoice = q.type === 'true_false'
           ? q.statements.map((_, i) => answers.find(x => x.startsWith(`${i}:`))?.split(':')[1] || 'Chưa chọn').map((x, i) => `${i + 1}. ${x}`).join(' · ')
           : q.type === 'matching'
-            ? q.matching_items.map((_, i) => { const key = answers.find(x => x.startsWith(`${i}:`))?.split(':')[1]; return `${i + 1}. ${q.matching_options.find(x => x.key === key)?.text || 'Chưa chọn'}`; }).join(' · ')
+            ? q.matching_items.map((_, i) => { const key = answers.find(x => x.startsWith(`${i}:`))?.split(':')[1]; const selected = q.matching_options.find(x => x.key === key)?.text || 'Chưa chọn'; return `${i + 1}. ${q.matching_layout === 'columns' ? selected.split(':')[0] : selected}`; }).join(' · ')
             : answers.sort().join(', ');
         const correctChoice = q.type === 'true_false'
           ? q.statements.map((item, i) => `${i + 1}. ${item.answer}`).join(' · ')
