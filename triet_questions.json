@@ -996,7 +996,8 @@
         "text": "Cột 2: Triết học Mác - Lênin là thế giới quan, phương pháp luận khoa học và cách mạng"
       }
     ],
-    "matching_reuse": true
+    "matching_reuse": true,
+    "matching_layout": "columns"
   },
   {
     "id": 26,

@@ -1162,6 +1162,25 @@
             const selected = currentAns.find(x => x.startsWith(`${i}:`))?.split(':')[1];
             return `<div class="p-4 rounded-xl border border-slate-200 bg-white"><p class="text-sm font-medium text-slate-800 leading-relaxed"><b>${i + 1}.</b> ${item.text}</p><div class="flex gap-2 mt-3">${['Đúng','Sai'].map(answer => { const active = selected === answer; const correct = item.answer === answer; const checked = isExamDone || (isPractice && this.state.checkedQuestions?.[q.id]); const style = checked && correct ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : checked && active ? 'border-rose-400 bg-rose-50 text-rose-700' : active ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600 hover:border-indigo-300'; return `<button onclick="app.selectSpecialAnswer(${i},'${answer}')" class="px-4 py-2 rounded-lg border text-sm font-semibold ${style}">${answer}</button>`; }).join('')}</div></div>`;
           }).join('');
+        } else if (q.type === 'matching' && q.matching_layout === 'columns') {
+          typeBadge.innerText = 'Kéo thả nội dung vào đúng cột';
+          typeBadge.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-rose-100 text-rose-700';
+          specialBox.classList.add('hidden');
+          specialBox.innerHTML = '';
+          const checked = isExamDone || (isPractice && this.state.checkedQuestions?.[q.id]);
+          const assigned = new Map(currentAns.map(answer => answer.split(':')).map(([index, key]) => [Number(index), key]));
+          const itemCard = (item, index, key) => {
+            const chosen = assigned.get(index);
+            const expected = q.matching_options.find(option => option.text === item.answer)?.key;
+            const resultClass = checked && chosen ? (chosen === expected ? 'border-emerald-400 bg-emerald-50' : 'border-rose-400 bg-rose-50') : 'border-slate-200 bg-white';
+            return `<div draggable="${!isExamDone}" ondragstart="app.dragColumnItem(event,${index})" onclick="app.chooseColumnItem(${index})" class="rounded-lg border ${resultClass} p-3 text-sm text-slate-800 shadow-sm ${isExamDone ? '' : 'cursor-grab active:cursor-grabbing'}">${item.text}</div>`;
+          };
+          const columns = q.matching_options.map(option => {
+            const cards = q.matching_items.map((item, index) => assigned.get(index) === option.key ? itemCard(item, index, option.key) : '').filter(Boolean).join('');
+            return `<section ondragover="event.preventDefault()" ondrop="app.dropColumnItem(event,'${option.key}')" onclick="app.assignPendingColumnItem('${option.key}')" class="min-h-48 rounded-xl border-2 border-dashed border-indigo-200 bg-indigo-50/40 p-3 sm:p-4"><h3 class="mb-3 min-h-12 text-sm font-bold leading-relaxed text-slate-800">${option.text}</h3><div class="space-y-2">${cards || '<p class="text-xs text-slate-400">Thả nội dung vào cột này</p>'}</div></section>`;
+          }).join('');
+          const unassigned = q.matching_items.map((item, index) => assigned.has(index) ? '' : itemCard(item, index)).filter(Boolean).join('');
+          container.innerHTML = `<div class="mb-4"><p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Nội dung cần phân loại</p><div class="grid gap-2 sm:grid-cols-3">${unassigned || '<p class="text-xs text-slate-400">Đã xếp hết nội dung vào cột.</p>'}</div></div><div class="grid gap-3 md:grid-cols-2">${columns}</div><p class="mt-3 text-xs text-slate-500">Kéo từng nội dung vào một trong hai cột. Trên điện thoại, chạm nội dung rồi chạm vào cột.</p>`;
         } else if (q.type === 'matching') {
           typeBadge.innerText = 'Kéo thả / Chọn đáp án để ghép nối';
           typeBadge.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-rose-100 text-rose-700';
@@ -1264,6 +1283,31 @@
         const current = this.state.userAnswers[q.id] || [];
         this.state.userAnswers[q.id] = [...current.filter(x => !x.startsWith(`${index}:`) && (q.matching_reuse || x.split(':')[1] !== key)), `${index}:${key}`];
         this.state.pendingMatchChoice = null;
+        this.renderQuestion(); this.renderMatrix();
+      }
+
+      dragColumnItem(event, index) {
+        event.dataTransfer.setData('text/plain', String(index));
+        event.dataTransfer.effectAllowed = 'move';
+        this.state.pendingColumnItem = index;
+      }
+      chooseColumnItem(index) { this.state.pendingColumnItem = index; }
+      dropColumnItem(event, key) {
+        event.preventDefault();
+        const value = event.dataTransfer.getData('text/plain');
+        if (value === '') return;
+        const index = Number(value);
+        if (Number.isInteger(index)) this.assignColumnItem(index, key);
+      }
+      assignPendingColumnItem(key) {
+        if (Number.isInteger(this.state.pendingColumnItem)) this.assignColumnItem(this.state.pendingColumnItem, key);
+      }
+      assignColumnItem(index, key) {
+        if (this.state.isExamSubmitted) return;
+        const q = this.state.activeQuestions[this.state.currentIndex];
+        const current = this.state.userAnswers[q.id] || [];
+        this.state.userAnswers[q.id] = [...current.filter(answer => !answer.startsWith(`${index}:`)), `${index}:${key}`];
+        this.state.pendingColumnItem = null;
         this.renderQuestion(); this.renderMatrix();
       }
 
