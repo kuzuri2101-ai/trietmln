@@ -233,13 +233,13 @@
               <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
                 <i class="fa-solid fa-rotate-right"></i>
               </div>
-              <h4 class="text-base font-bold text-slate-800 mb-1">3. Ôn kĩ câu sai</h4>
+              <h4 class="text-base font-bold text-slate-800 mb-1">3. Luyện tập câu sai</h4>
               <p class="text-xs text-slate-500 leading-relaxed mb-4">
-                Những câu từng làm sai sẽ luôn được giữ ở đây, kể cả khi bạn đã trả lời đúng. Câu sai nhiều lần được ưu tiên ôn trước.
+                Ôn lại câu sai hoặc chuyển sang danh sách câu cần ôn kĩ nhiều lần.
               </p>
             </div>
-            <button onclick="app.startReviewWrong()" class="w-full py-2.5 px-4 bg-amber-50 hover:bg-amber-600 text-amber-700 hover:text-white font-semibold rounded-xl text-xs transition flex items-center justify-center gap-2">
-              <span id="btnWrongLabel">Ôn kĩ (0)</span>
+            <button onclick="app.showReviewHub('practice')" class="w-full py-2.5 px-4 bg-amber-50 hover:bg-amber-600 text-amber-700 hover:text-white font-semibold rounded-xl text-xs transition flex items-center justify-center gap-2">
+              <span id="btnWrongLabel">Mở phần luyện tập</span>
               <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </button>
           </div>
@@ -304,7 +304,41 @@
       </div>
     </div>
 
-    <!-- SECTION 3: EXAM / PRACTICE ACTIVE VIEW -->
+    <!-- SECTION 3: WRONG ANSWER PRACTICE HUB -->
+    <div id="reviewHubView" class="hidden">
+      <div class="mb-5">
+        <button onclick="app.showHome()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 mb-2">
+          <i class="fa-solid fa-arrow-left"></i> Quay lại trang chủ
+        </button>
+        <h2 class="text-2xl font-bold text-slate-900">Luyện tập câu sai</h2>
+        <p class="text-sm text-slate-500 mt-1">Chọn một mục ở menu bên trái để bắt đầu.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-5 items-start">
+        <nav class="bg-white rounded-2xl border border-slate-200 p-2 shadow-sm space-y-1" aria-label="Chọn mục luyện tập">
+          <button id="reviewPracticeTab" onclick="app.switchReviewMode('practice')" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition">
+            <span class="flex items-center justify-between gap-2"><span><i class="fa-solid fa-rotate-left mr-2"></i>Luyện lại câu sai</span><span id="reviewPracticeCount" class="text-xs">0</span></span>
+            <span class="block text-xs font-normal opacity-75 mt-1">Đúng rồi thì câu sẽ được gỡ</span>
+          </button>
+          <button id="reviewIntensiveTab" onclick="app.switchReviewMode('intensive')" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition">
+            <span class="flex items-center justify-between gap-2"><span><i class="fa-solid fa-bullseye mr-2"></i>Ôn kĩ</span><span id="reviewIntensiveCount" class="text-xs">0</span></span>
+            <span class="block text-xs font-normal opacity-75 mt-1">Giữ lại câu sai từ 3 lần</span>
+          </button>
+        </nav>
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm min-h-64">
+          <div class="flex items-start gap-3">
+            <div id="reviewHubIcon" class="w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0"></div>
+            <div class="flex-1">
+              <h3 id="reviewHubTitle" class="text-lg font-bold text-slate-900"></h3>
+              <p id="reviewHubDescription" class="text-sm text-slate-500 mt-1"></p>
+              <p id="reviewHubSummary" class="text-sm font-semibold text-slate-700 mt-4"></p>
+              <button id="reviewHubStartButton" class="mt-5 px-5 py-3 rounded-xl text-sm font-bold text-white transition"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- SECTION 4: EXAM / PRACTICE ACTIVE VIEW -->
     <div id="quizView" class="hidden max-w-4xl mx-auto space-y-6">
       
       <!-- Top quiz bar -->
@@ -755,6 +789,8 @@
           localStorage.setItem(key, JSON.stringify({
             answeredMap: {},
             wrongQuestions: [],
+            intensiveQuestions: [],
+            wrongAttempts: {},
             history: [],
             lastActiveDate: new Date().toISOString().split('T')[0],
             streak: 1
@@ -806,7 +842,11 @@
         document.getElementById('statWrongCount').innerText = wrongCount;
         document.getElementById('statTestsTaken').innerText = testsTaken;
         document.getElementById('statTotalInBank').innerText = this.questions.length;
-        document.getElementById('btnWrongLabel').innerText = `Ôn kĩ (${wrongCount})`;
+        document.getElementById('btnWrongLabel').innerText = `Luyện tập (${wrongCount} câu sai)`;
+        const practiceCount = document.getElementById('reviewPracticeCount');
+        const intensiveCount = document.getElementById('reviewIntensiveCount');
+        if (practiceCount) practiceCount.innerText = wrongCount;
+        if (intensiveCount) intensiveCount.innerText = (stats.intensiveQuestions || []).length;
       }
 
       recordAnswer(qId, isCorrect) {
@@ -816,11 +856,17 @@
 
         stats.wrongQuestions = stats.wrongQuestions || [];
         stats.wrongAttempts = stats.wrongAttempts || {};
+        stats.intensiveQuestions = stats.intensiveQuestions || [];
         if (!isCorrect) {
           if (!stats.wrongQuestions.includes(qId)) {
             stats.wrongQuestions.push(qId);
           }
           stats.wrongAttempts[qId] = (stats.wrongAttempts[qId] || 0) + 1;
+          if (stats.wrongAttempts[qId] >= 3 && !stats.intensiveQuestions.includes(qId)) {
+            stats.intensiveQuestions.push(qId);
+          }
+        } else {
+          stats.wrongQuestions = stats.wrongQuestions.filter(id => id !== qId);
         }
         this.saveStats(stats);
       }
@@ -840,6 +886,7 @@
       hideAllViews() {
         document.getElementById('homeView').classList.add('hidden');
         document.getElementById('lessonSelectView').classList.add('hidden');
+        document.getElementById('reviewHubView').classList.add('hidden');
         document.getElementById('quizView').classList.add('hidden');
         document.getElementById('resultView').classList.add('hidden');
         document.getElementById('searchView').classList.add('hidden');
@@ -864,6 +911,51 @@
         this.hideAllViews();
         document.getElementById('lessonSelectView').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      showReviewHub(mode = 'practice') {
+        this.hideAllViews();
+        this.state.reviewHubMode = mode;
+        document.getElementById('reviewHubView').classList.remove('hidden');
+        this.renderReviewHub();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      switchReviewMode(mode) {
+        this.state.reviewHubMode = mode;
+        this.renderReviewHub();
+      }
+
+      renderReviewHub() {
+        const stats = this.getStats();
+        const practiceIds = stats.wrongQuestions || [];
+        const intensiveIds = stats.intensiveQuestions || [];
+        const mode = this.state.reviewHubMode || 'practice';
+        const isIntensive = mode === 'intensive';
+        const ids = isIntensive ? intensiveIds : practiceIds;
+        const counts = stats.wrongAttempts || {};
+        const tabActive = 'w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition bg-indigo-600 text-white';
+        const tabIdle = 'w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100';
+        document.getElementById('reviewPracticeTab').className = isIntensive ? tabIdle : tabActive;
+        document.getElementById('reviewIntensiveTab').className = isIntensive ? tabActive : tabIdle;
+        document.getElementById('reviewHubTitle').innerText = isIntensive ? 'Ôn kĩ' : 'Luyện lại câu sai';
+        document.getElementById('reviewHubDescription').innerText = isIntensive
+          ? 'Các câu bạn đã làm sai ít nhất 3 lần. Câu vẫn ở đây dù bạn trả lời đúng, để bạn có thể tập trung ôn những câu khó nhất.'
+          : 'Gồm câu làm sai trong phần ôn theo từng bài và thi thử tổng hợp. Trả lời đúng trong mục này sẽ gỡ câu khỏi danh sách.';
+        document.getElementById('reviewHubSummary').innerText = ids.length
+          ? `${ids.length} câu đang chờ ôn${isIntensive ? ` · ưu tiên theo số lần sai (cao nhất: ${Math.max(...ids.map(id => counts[id] || 0))} lần)` : ''}`
+          : (isIntensive ? 'Chưa có câu nào sai từ 3 lần trở lên.' : 'Chưa có câu sai nào. Hãy ôn theo bài hoặc làm thi tổng hợp trước.');
+        const icon = document.getElementById('reviewHubIcon');
+        icon.className = isIntensive
+          ? 'w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0 bg-rose-50 text-rose-600'
+          : 'w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0 bg-amber-50 text-amber-600';
+        icon.innerHTML = `<i class="fa-solid ${isIntensive ? 'fa-bullseye' : 'fa-rotate-left'}"></i>`;
+        const start = document.getElementById('reviewHubStartButton');
+        start.className = `mt-5 px-5 py-3 rounded-xl text-sm font-bold text-white transition ${isIntensive ? 'bg-rose-600 hover:bg-rose-700' : 'bg-amber-600 hover:bg-amber-700'}`;
+        start.innerText = ids.length ? `Bắt đầu ${isIntensive ? 'ôn kĩ' : 'luyện lại'} (${ids.length} câu)` : 'Chưa có câu để luyện';
+        start.disabled = ids.length === 0;
+        start.classList.toggle('opacity-50', ids.length === 0);
+        start.onclick = () => isIntensive ? this.startReviewIntensive() : this.startReviewWrong();
       }
 
       // --- LESSON SELECTOR ---
@@ -930,20 +1022,28 @@
 
       startReviewWrong() {
         const stats = this.getStats();
-        const wrongIds = [...(stats.wrongQuestions || [])].sort((a, b) =>
-          (stats.wrongAttempts?.[b] || 0) - (stats.wrongAttempts?.[a] || 0)
-        );
+        const wrongIds = stats.wrongQuestions || [];
         if (wrongIds.length === 0) {
-          alert("Tuyệt vời! Hiện tại bạn không có câu nào bị sai trong danh sách ôn lại.");
+          alert("Chưa có câu sai nào để luyện lại. Hãy ôn theo bài hoặc làm thi thử trước.");
           return;
         }
         const list = this.questions.filter(q => wrongIds.includes(q.id));
         this.setupQuiz({
-          mode: 'wrong',
-          title: `Ôn kĩ (${list.length} câu)`,
+          mode: 'reviewPractice',
+          title: `Luyện lại câu sai (${list.length} câu)`,
           questions: list,
           instantCheck: true
         });
+      }
+
+      startReviewIntensive() {
+        const stats = this.getStats();
+        const ids = [...(stats.intensiveQuestions || [])].sort((a, b) =>
+          (stats.wrongAttempts?.[b] || 0) - (stats.wrongAttempts?.[a] || 0)
+        );
+        if (!ids.length) return;
+        const list = this.questions.filter(q => ids.includes(q.id));
+        this.setupQuiz({ mode: 'reviewIntensive', title: `Ôn kĩ (${list.length} câu)`, questions: list, instantCheck: true });
       }
 
       setupQuiz(config) {
@@ -1155,7 +1255,7 @@
 
         const container = document.getElementById('optionsContainer');
         const isExamDone = this.state.isExamSubmitted;
-        const isPractice = (this.state.mode === 'practice' || this.state.mode === 'wrong');
+        const isPractice = ['practice', 'reviewPractice', 'reviewIntensive'].includes(this.state.mode);
 
         if (q.type === 'true_false') {
           typeBadge.innerText = 'Đúng hay sai';
@@ -1264,7 +1364,7 @@
         this.renderQuestion();
         this.renderMatrix();
 
-        if (this.state.mode === 'practice' || this.state.mode === 'wrong') {
+        if (['practice', 'reviewPractice', 'reviewIntensive'].includes(this.state.mode)) {
           if (q.type === 'single') {
             this.checkCurrentAnswer();
           }
