@@ -2304,7 +2304,7 @@ const TRIET_QUESTIONS = [
     "matching_items": [
       {
         "text": "1) Theo quan điểm của chủ nghĩa duy vật biện chứng, tính sáng tạo của ý thức thể hiện:",
-        "answer": "Kh? n?ng ti?p nh?n v? x? l? th?ng tin"
+        "answer": "Khả năng tiếp nhận và xử lý thông tin"
       },
       {
         "text": "2) Theo quan điểm của chủ nghĩa duy vật biện chứng, ý thức có thể tạo ra:",

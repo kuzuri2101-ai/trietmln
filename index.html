@@ -1430,11 +1430,6 @@
         let expected;
         if (q.type === 'true_false') {
           expected = q.statements.map((item, i) => `${i}:${item.answer}`);
-        } else if (q.type === 'matching') {
-          expected = q.matching_items.map((item, i) => {
-            const option = q.matching_options.find(x => x.text === item.answer || x.text.startsWith(`${item.answer}:`));
-            return `${i}:${option?.key || ''}`;
-          });
         } else {
           expected = q.correct || [];
         }
@@ -1451,7 +1446,11 @@
         const correctChoice = q.type === 'true_false'
           ? q.statements.map((item, i) => `${i + 1}. ${item.answer}`).join(' · ')
           : q.type === 'matching'
-            ? q.matching_items.map((item, i) => `${i + 1}. ${item.answer}`).join(' · ')
+            ? q.matching_items.map((item, i) => {
+              const key = (q.correct || []).find(answer => answer.startsWith(`${i}:`))?.split(':')[1];
+              const option = q.matching_options.find(choice => choice.key === key);
+              return `${i + 1}. ${option?.text || item.answer}`;
+            }).join(' · ')
             : [...q.correct].sort().join(', ');
         const isCorrect = this.isAnswerCorrect(q, answers);
 
