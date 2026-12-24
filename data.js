@@ -794,23 +794,36 @@ const TRIET_QUESTIONS = [
     "lesson_code": "Bài 1",
     "lesson_title": "Triết học và vai trò trong đời sống xã hội",
     "num": 21,
-    "question": "Trong xã hội phong kiến, triết học Mác - Lênin đóng vai trò gì? Hãy phát triển nền khoa học hiện thực học các quốc tế                                                               B. Không thúc đẩy học tập các quốc gia                                                                                             C. Bảo vệ lợi ích của chủ nghĩa tư bản",
+    "question": "Trong sự phát triển của xã hội hiện đại, triết học Mác Lênin đóng vai trò gì ?",
     "type": "single",
     "options": [
       {
+        "key": "A",
+        "text": "bảo vệ lợi ích của chủ nghĩa tư bản"
+      },
+      {
+        "key": "B",
+        "text": "hợp thức hóa mọi hình thức hợp tác quốc tế"
+      },
+      {
+        "key": "C",
+        "text": "phân tích xu hướng phát triển của xã hội hiện đại dưới góc nhìn khoa học và cách mạng"
+      },
+      {
         "key": "D",
-        "text": "Phân tích và thống phát triển các khái niệm bất diệt, đóng vai trò hình thành triết"
+        "text": "không thúc đẩy hợp tác giữa các quốc gia"
       }
     ],
     "correct": [
-      "D"
+      "C"
     ],
     "explanation": "",
     "raw_lines": [
-      "Câu 21:Trong xã hội phong kiến, triết học Mác - Lênin đóng vai trò gì?",
-      "Hãy phát triển nền khoa học hiện thực học các quốc tế                                                               B. Không thúc đẩy học tập các quốc gia                                                                                             C. Bảo vệ lợi ích của chủ nghĩa tư bản",
-      "D. Phân tích và thống phát triển các khái niệm bất diệt, đóng vai trò hình thành triết",
-      "học hiện thực học các quốc tế"
+      "Câu 21: Trong sự phát triển của xã hội hiện đại, triết học Mác Lênin đóng vai trò gì ?",
+      "A. bảo vệ lợi ích của chủ nghĩa tư bản",
+      "B. hợp thức hóa mọi hình thức hợp tác quốc tế",
+      "C. phân tích xu hướng phát triển của xã hội hiện đại dưới góc nhìn khoa học và cách mạng",
+      "D. không thúc đẩy hợp tác giữa các quốc gia"
     ]
   },
   {
