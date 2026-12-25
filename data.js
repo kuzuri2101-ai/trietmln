@@ -7428,7 +7428,7 @@ const TRIET_QUESTIONS = [
     "lesson_code": "Bài 7",
     "lesson_title": "Chủ nghĩa duy vật lịch sử (Quy luật QHSX & LLSX, CSHT & KTTT)",
     "num": 6,
-    "question": "Những thời đại kinh tế khác nhau không phải ở chỗ chúng sản xuất ra cái gì mà là ở chỗ chúng sản xuất bằng cách nào, với những ____Tư liệu lao động___ nào",
+    "question": "Những thời đại kinh tế khác nhau không phải ở chỗ chúng sản xuất ra cái gì mà là ở chỗ chúng sản xuất bằng cách nào, với những ____ nào",
     "type": "matching",
     "options": [
       {
@@ -7445,7 +7445,7 @@ const TRIET_QUESTIONS = [
     ],
     "explanation": "",
     "raw_lines": [
-      "Câu 6: Những thời đại kinh tế khác nhau không phải ở chỗ chúng sản xuất ra cái gì mà là ở chỗ chúng sản xuất bằng cách nào, với những ____Tư liệu lao động___ nào"
+      "Câu 6: Những thời đại kinh tế khác nhau không phải ở chỗ chúng sản xuất ra cái gì mà là ở chỗ chúng sản xuất bằng cách nào, với những ____ nào"
     ],
     "matching_items": [
       {
@@ -7477,7 +7477,7 @@ const TRIET_QUESTIONS = [
     "lesson_code": "Bài 7",
     "lesson_title": "Chủ nghĩa duy vật lịch sử (Quy luật QHSX & LLSX, CSHT & KTTT)",
     "num": 7,
-    "question": "Lực lượng sản xuất vận động, phát triển không ngừng sẽ mâu thuẫn với tính ___đứng im____ tương đối của quan hệ sản xuất.",
+    "question": "Lực lượng sản xuất vận động, phát triển không ngừng sẽ mâu thuẫn với tính ____ tương đối của quan hệ sản xuất.",
     "type": "matching",
     "options": [
       {
@@ -7494,7 +7494,7 @@ const TRIET_QUESTIONS = [
     ],
     "explanation": "",
     "raw_lines": [
-      "Câu 7: Lực lượng sản xuất vận động, phát triển không ngừng sẽ mâu thuẫn với tính ___đứng im____ tương đối của quan hệ sản xuất."
+      "Câu 7: Lực lượng sản xuất vận động, phát triển không ngừng sẽ mâu thuẫn với tính ____ tương đối của quan hệ sản xuất."
     ],
     "matching_items": [
       {
