@@ -2323,6 +2323,14 @@
       {
         "key": "M3",
         "text": "Tri thức mới, sự vật mới dựa trên hiện thực khách quan đã có"
+      },
+      {
+        "key": "M4",
+        "text": "Là hình ảnh phản chiếu về thế giới khách quan "
+      },
+      {
+        "key": "M5",
+        "text": "Là năng lực của mọi dạng vật chất"
       }
     ]
   },
@@ -2373,6 +2381,18 @@
       {
         "key": "M2",
         "text": "Lao động và ngôn ngữ"
+      },
+      {
+        "key": "M3",
+        "text": "Hệ thần kinh"
+      },
+      {
+        "key": "M4",
+        "text": "Giác quan"
+      },
+      {
+        "key": "M5",
+        "text": "Công cụ lao động"
       }
     ]
   },
@@ -8209,6 +8229,18 @@
       {
         "key": "M3",
         "text": "Sự phát triển của nhà nước"
+      },
+      {
+        "key": "M4",
+        "text": "Sự phát triển của văn hóa"
+      },
+      {
+        "key": "M5",
+        "text": "Sự phát triển của tổ chức nhà nước"
+      },
+      {
+        "key": "M6",
+        "text": "Sự phát triển của xã hội"
       }
     ]
   },
