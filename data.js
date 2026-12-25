@@ -8130,25 +8130,45 @@ const TRIET_QUESTIONS = [
     "lesson_code": "Bài 7",
     "lesson_title": "Chủ nghĩa duy vật lịch sử (Quy luật QHSX & LLSX, CSHT & KTTT)",
     "num": 23,
-    "question": "Cơ sở kinh tế thay đổi thì toàn bộ cái kiến trúc thượng tầng đồ sộ cũng bị đảo lộn ít nhiều nhanh chóng”",
-    "type": "matching_info",
-    "options": [
-      {
-        "key": "A",
-        "text": "Đã nắm vững và ghi nhớ kiến thức này"
-      },
-      {
-        "key": "B",
-        "text": "Cần xem lại và ôn tập thêm"
-      }
-    ],
+    "question": "Câu 23: Kéo thả nội dung vào chỗ trống: Lực lượng sản xuất vận động, phát triển không ngừng sẽ mâu thuẫn với tính ______ tương đối của quan hệ sản xuất.",
+    "type": "matching",
+    "options": [],
     "correct": [
-      "A"
+      "0:M4"
     ],
     "explanation": "",
     "raw_lines": [
-      "Câu 23: Cơ sở kinh tế thay đổi thì toàn bộ cái kiến trúc thượng tầng đồ sộ cũng bị đảo lộn ít nhiều nhanh chóng”"
-    ]
+      "Câu 23: Kéo thả nội dung vào chỗ trống: Lực lượng sản xuất vận động, phát triển không ngừng sẽ mâu thuẫn với tính ______ tương đối của quan hệ sản xuất.",
+      "Tương đối",
+      "Tuyệt đối",
+      "Vận động",
+      "Đứng im"
+    ],
+    "matching_items": [
+      {
+        "text": "Lực lượng sản xuất vận động, phát triển không ngừng sẽ mâu thuẫn với tính ______ tương đối của quan hệ sản xuất.",
+        "answer": "Đứng im"
+      }
+    ],
+    "matching_options": [
+      {
+        "key": "M1",
+        "text": "Tương đối"
+      },
+      {
+        "key": "M2",
+        "text": "Tuyệt đối"
+      },
+      {
+        "key": "M3",
+        "text": "Vận động"
+      },
+      {
+        "key": "M4",
+        "text": "Đứng im"
+      }
+    ],
+    "matching_reuse": true
   },
   {
     "id": 204,
