@@ -9914,7 +9914,7 @@ const TRIET_QUESTIONS = [
     "lesson_code": "Bài 9",
     "lesson_title": "Giai cấp, Dân tộc và Nhà nước",
     "num": 14,
-    "question": "Kéo thả các đáp án vào cột tương ứng: Sự hình thành và phát triển của dân tộc ở Việt Nam Gắn với quá trình đấu tranh chống ngoại xâm, bảo vệ nền văn hóa dân tộc Gắn với việc cải tạo thiên nhiên, chống lại sức mạnh của thiên nhiên Gắn liền với nhu cầu dựng nước và giữ nước 2) Sự hình thành và phát triển của dân tộc ở các nước Châu Âu Gắn liền với phong trào đấu tranh chống chủ nghĩa đế quốc giải phóng dân tộc Gắn liền với cuộc cách mạng tư sản do giai cấp tư sản lãnh đạo Gắn với thời kỳ các dân tộc xã hội chủ nghĩa ra đời",
+    "question": "Kéo thả cụm từ vào cột phù hợp:",
     "type": "matching",
     "options": [
       {
@@ -9927,68 +9927,50 @@ const TRIET_QUESTIONS = [
       }
     ],
     "correct": [
-      "0:M1",
-      "1:M2",
-      "2:M3",
-      "3:M5"
+      "0:VN",
+      "1:VN",
+      "2:VN",
+      "3:EU"
     ],
     "explanation": "Sự hình thành và phát triển của dân tộc ở Việt Nam\nGắn với quá trình đấu tranh chống ngoại xâm, bảo vệ nền văn hóa dân tộc\nGắn với việc cải tạo thiên nhiên, chống lại sức mạnh của thiên nhiên\nGắn liền với nhu cầu dựng nước và giữ nước\n2) Sự hình thành và phát triển của dân tộc ở các nước Châu Âu\nGắn liền với phong trào đấu tranh chống chủ nghĩa đế quốc giải phóng dân tộc\nGắn liền với cuộc cách mạng tư sản do giai cấp tư sản lãnh đạo\nGắn với thời kỳ các dân tộc xã hội chủ nghĩa ra đời",
     "raw_lines": [
-      "Câu 14: Kéo thả các đáp án vào cột tương ứng:",
+      "Kéo thả cụm từ vào cột phù hợp:",
       "Sự hình thành và phát triển của dân tộc ở Việt Nam",
       "Gắn với quá trình đấu tranh chống ngoại xâm, bảo vệ nền văn hóa dân tộc",
       "Gắn với việc cải tạo thiên nhiên, chống lại sức mạnh của thiên nhiên",
       "Gắn liền với nhu cầu dựng nước và giữ nước",
-      "2) Sự hình thành và phát triển của dân tộc ở các nước Châu Âu",
-      "Gắn liền với phong trào đấu tranh chống chủ nghĩa đế quốc giải phóng dân tộc",
-      "Gắn liền với cuộc cách mạng tư sản do giai cấp tư sản lãnh đạo",
-      "Gắn với thời kỳ các dân tộc xã hội chủ nghĩa ra đời"
+      "Sự hình thành và phát triển của dân tộc ở các nước Châu Âu",
+      "Gắn liền với cuộc cách mạng tư sản do giai cấp tư sản lãnh đạo"
     ],
     "matching_items": [
       {
-        "text": "Sự hình thành và phát triển của dân tộc ở Việt Nam",
-        "answer": "Gắn với quá trình đấu tranh chống ngoại xâm, bảo vệ nền văn hóa dân tộc"
+        "text": "Gắn với quá trình đấu tranh chống ngoại xâm, bảo vệ nền văn hóa dân tộc",
+        "answer": "Sự hình thành và phát triển của dân tộc ở Việt Nam"
       },
       {
-        "text": "Sự hình thành và phát triển của dân tộc ở Việt Nam",
-        "answer": "Gắn với việc cải tạo thiên nhiên, chống lại sức mạnh của thiên nhiên"
+        "text": "Gắn với việc cải tạo thiên nhiên, chống lại sức mạnh của thiên nhiên",
+        "answer": "Sự hình thành và phát triển của dân tộc ở Việt Nam"
       },
       {
-        "text": "Sự hình thành và phát triển của dân tộc ở Việt Nam",
-        "answer": "Gắn liền với nhu cầu dựng nước và giữ nước"
+        "text": "Gắn liền với nhu cầu dựng nước và giữ nước",
+        "answer": "Sự hình thành và phát triển của dân tộc ở Việt Nam"
       },
       {
-        "text": "Sự hình thành và phát triển của dân tộc ở các nước Châu Âu",
-        "answer": "Gắn liền với cuộc cách mạng tư sản do giai cấp tư sản lãnh đạo"
+        "text": "Gắn liền với cuộc cách mạng tư sản do giai cấp tư sản lãnh đạo",
+        "answer": "Sự hình thành và phát triển của dân tộc ở các nước Châu Âu"
       }
     ],
     "matching_options": [
       {
-        "key": "M1",
-        "text": "Gắn với quá trình đấu tranh chống ngoại xâm, bảo vệ nền văn hóa dân tộc"
+        "key": "VN",
+        "text": "Sự hình thành và phát triển của dân tộc ở Việt Nam"
       },
       {
-        "key": "M2",
-        "text": "Gắn với việc cải tạo thiên nhiên, chống lại sức mạnh của thiên nhiên"
-      },
-      {
-        "key": "M3",
-        "text": "Gắn liền với nhu cầu dựng nước và giữ nước"
-      },
-      {
-        "key": "M4",
-        "text": "Gắn liền với phong trào đấu tranh chống chủ nghĩa đế quốc giải phóng dân tộc"
-      },
-      {
-        "key": "M5",
-        "text": "Gắn liền với cuộc cách mạng tư sản do giai cấp tư sản lãnh đạo"
-      },
-      {
-        "key": "M6",
-        "text": "Gắn với thời kỳ các dân tộc xã hội chủ nghĩa ra đời"
+        "key": "EU",
+        "text": "Sự hình thành và phát triển của dân tộc ở các nước Châu Âu"
       }
     ],
-    "matching_reuse": true
+    "matching_layout": "columns"
   },
   {
     "id": 255,
