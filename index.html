@@ -1064,10 +1064,56 @@
         this.setupQuiz({ mode: 'reviewIntensive', title: `Ôn kĩ (${list.length} câu)`, questions: list, instantCheck: true });
       }
 
+      shuffleQuizOptions(questions) {
+        const storageKey = 'triet-question-option-order-v1';
+        let previousOrders = {};
+        try { previousOrders = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch (_) {}
+        const shuffle = items => {
+          const result = [...items];
+          for (let i = result.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [result[i], result[j]] = [result[j], result[i]];
+          }
+          return result;
+        };
+        const shuffledQuestions = questions.map(source => {
+          const q = JSON.parse(JSON.stringify(source));
+          const previous = previousOrders[q.id] || {};
+          if (['single', 'multiple'].includes(q.type) && (q.options || []).length > 1) {
+            const original = [...q.options];
+            let order = shuffle(original);
+            if (JSON.stringify(order.map(option => option.key)) === JSON.stringify(previous.choice)) {
+              order = [...order.slice(1), order[0]];
+            }
+            const displayKeys = original.map(option => option.key).sort((a, b) => String(a).localeCompare(String(b), undefined, { numeric: true }));
+            const remap = new Map();
+            q.options = order.map((option, index) => {
+              const newKey = displayKeys[index];
+              remap.set(option.key, newKey);
+              return { ...option, key: newKey };
+            });
+            q.correct = (q.correct || []).map(key => remap.get(key) || key);
+            previous.choice = order.map(option => option.key);
+          }
+          if (q.type === 'matching' && (q.matching_options || []).length > 1) {
+            let order = shuffle(q.matching_options);
+            if (JSON.stringify(order.map(option => option.key)) === JSON.stringify(previous.matching)) {
+              order = [...order.slice(1), order[0]];
+            }
+            q.matching_options = order;
+            previous.matching = order.map(option => option.key);
+          }
+          previousOrders[q.id] = previous;
+          return q;
+        });
+        try { localStorage.setItem(storageKey, JSON.stringify(previousOrders)); } catch (_) {}
+        return shuffledQuestions;
+      }
+
       setupQuiz(config) {
         this.hideAllViews();
         this.state.mode = config.mode;
-        this.state.activeQuestions = config.questions;
+        this.state.activeQuestions = this.shuffleQuizOptions(config.questions);
         this.state.currentIndex = 0;
         this.state.userAnswers = {};
         this.state.checkedQuestions = {};
@@ -1455,13 +1501,83 @@
         return [...answers].sort().join(',') === [...expected].sort().join(',') && answers.length > 0;
       }
 
+      getReviewRationale(q) {
+        const source = `${q.question || ''} ${(q.options || []).filter(option => (q.correct || []).includes(option.key)).map(option => option.text).join(' ')}`.toLowerCase();
+        const rules = [
+          [/triết học.*(ra đời|nguồn gốc)|nguồn gốc.*triết học/, 'Triết học ra đời từ thực tiễn và nhu cầu thực tiễn; nguồn gốc nhận thức là tư duy khái quát, còn nguồn gốc xã hội gắn với phân công lao động và xã hội có giai cấp.'],
+          [/(điều kiện|tiền đề).*(triết học mác|chủ nghĩa mác)|triết học mác.*(ra đời|điều kiện)/, 'Sự ra đời của triết học Mác gắn với chủ nghĩa tư bản và giai cấp vô sản, các tiền đề lý luận (triết học Đức, kinh tế chính trị Anh, CNXH không tưởng) cùng thành tựu khoa học tự nhiên.'],
+          [/triết học là gì|định nghĩa.*triết học/, 'Triết học là hệ thống tri thức lý luận chung nhất về thế giới, vị trí và vai trò của con người trong thế giới đó.'],
+          [/duy vật|duy tâm|vật chất có trước|ý thức có trước/, 'Duy vật khẳng định vật chất có trước và quyết định ý thức; duy tâm đặt ý thức hoặc tinh thần ở vị trí có trước, quyết định. Hãy xác định câu hỏi đang hỏi lập trường nào.'],
+          [/vật chất.*(là gì|định nghĩa|phạm trù)|thực tại khách quan/, 'Theo Lênin, vật chất là thực tại khách quan tồn tại độc lập với cảm giác và được cảm giác phản ánh; dấu hiệu then chốt là tính khách quan.'],
+          [/nguồn gốc.*ý thức|ý thức.*nguồn gốc/, 'Nguồn gốc tự nhiên của ý thức gồm bộ óc người và thế giới khách quan; nguồn gốc xã hội gồm lao động và ngôn ngữ. Đừng trộn hai nhóm này.'],
+          [/bản chất.*ý thức|ý thức.*phản ánh/, 'Ý thức là sự phản ánh năng động, sáng tạo hiện thực khách quan vào bộ óc người; nó không phải sự phản ánh thụ động hay tự sinh ra ngoài hiện thực.'],
+          [/hình thức.*vận động|vận động.*(xã hội|vật chất)/, 'Vận động là phương thức tồn tại của vật chất. Năm hình thức cơ bản là cơ học, vật lý, hóa học, sinh học và xã hội; vận động xã hội là hình thức cao nhất.'],
+          [/vật chất.*ý thức|ý thức.*vật chất/, 'Vật chất quyết định ý thức về nguồn gốc, nội dung và sự biến đổi; ý thức tác động trở lại vật chất thông qua hoạt động thực tiễn của con người.'],
+          [/tôn trọng khách quan|năng động chủ quan|chủ quan.*khách quan/, 'Vận dụng đúng phải xuất phát từ hiện thực và quy luật khách quan, đồng thời phát huy tính chủ động, sáng tạo; tuyệt đối hóa một phía đều dẫn đến sai lầm.'],
+          [/mối liên hệ phổ biến|toàn diện|mối liên hệ/, 'Mối liên hệ có tính khách quan, phổ biến và đa dạng. Quan điểm toàn diện yêu cầu xem xét nhiều mặt, nhiều mối liên hệ và xác định đâu là mối liên hệ cơ bản.'],
+          [/phát triển.*(đi lên|xoáy ốc)|quan điểm phát triển/, 'Phát triển là vận động theo chiều hướng đi lên, từ thấp đến cao và từ đơn giản đến phức tạp; con đường có thể quanh co chứ không nhất thiết thẳng tắp.'],
+          [/cái riêng|cái chung/, 'Cái chung tồn tại trong cái riêng và thông qua cái riêng; không tồn tại tách rời mọi sự vật riêng lẻ.'],
+          [/nguyên nhân|kết quả/, 'Nguyên nhân là sự tác động làm nảy sinh biến đổi; kết quả là cái xuất hiện do nguyên nhân. Khi phân loại, lần theo quan hệ sinh ra và cái được sinh ra.'],
+          [/tất nhiên|ngẫu nhiên/, 'Tất nhiên do nguyên nhân cơ bản, bên trong quyết định; ngẫu nhiên chịu ảnh hưởng của nguyên nhân không cơ bản hoặc hoàn cảnh bên ngoài. Tất nhiên biểu hiện thông qua ngẫu nhiên.'],
+          [/bản chất|hiện tượng/, 'Bản chất là những mối liên hệ tất nhiên, tương đối ổn định bên trong; hiện tượng là sự biểu hiện ra bên ngoài của bản chất.'],
+          [/nội dung|hình thức/, 'Nội dung là tổng thể các yếu tố và quá trình tạo nên sự vật; hình thức là cách tổ chức, phương thức tồn tại của nội dung.'],
+          [/khả năng|hiện thực/, 'Khả năng là cái chưa có nhưng có thể xuất hiện khi đủ điều kiện; hiện thực là cái đang tồn tại. Khả năng chuyển thành hiện thực thông qua điều kiện thích hợp.'],
+          [/lượng.*chất|chất.*lượng|độ.*điểm nút|bước nhảy/, 'Lượng đổi dần trong giới hạn độ; khi lượng đạt điểm nút, bước nhảy làm chất đổi. Tránh cả nóng vội khi chưa đủ lượng lẫn bảo thủ khi điều kiện đã chín muồi.'],
+          [/mâu thuẫn|mặt đối lập/, 'Mâu thuẫn biện chứng là sự thống nhất và đấu tranh giữa các mặt đối lập; đấu tranh giữa chúng là nguồn gốc, động lực của vận động và phát triển.'],
+          [/phủ định|kế thừa|phủ định của phủ định/, 'Phủ định biện chứng do nguyên nhân bên trong, có tính khách quan và kế thừa yếu tố hợp lý; phát triển không phải xóa bỏ sạch trơn cái cũ.'],
+          [/thực tiễn|chân lý/, 'Thực tiễn là cơ sở, động lực, mục đích của nhận thức và tiêu chuẩn kiểm tra chân lý. Một nhận định phải được kiểm nghiệm trong thực tiễn, không chỉ dựa vào suy đoán.'],
+          [/cảm giác|tri giác|biểu tượng|nhận thức cảm tính/, 'Nhận thức cảm tính phản ánh trực tiếp qua giác quan: cảm giác phản ánh thuộc tính riêng, tri giác tổng hợp thuộc tính thành hình ảnh tương đối trọn vẹn, biểu tượng tái hiện hình ảnh khi sự vật không còn tác động trực tiếp.'],
+          [/khái niệm|phán đoán|suy lý|nhận thức lý tính|tư duy trừu tượng/, 'Nhận thức lý tính phản ánh gián tiếp và khái quát; các hình thức cơ bản là khái niệm, phán đoán và suy lý. Hãy phân biệt sản phẩm khái quát với thao tác suy luận.'],
+          [/lực lượng sản xuất|quan hệ sản xuất|tư liệu sản xuất|người lao động/, 'Lực lượng sản xuất gồm người lao động và tư liệu sản xuất, thể hiện năng lực cải biến tự nhiên. Quan hệ sản xuất gồm sở hữu tư liệu sản xuất, tổ chức quản lý và phân phối.'],
+          [/cơ sở hạ tầng|kiến trúc thượng tầng/, 'Cơ sở hạ tầng là toàn bộ quan hệ sản xuất hợp thành cơ cấu kinh tế; kiến trúc thượng tầng gồm quan điểm, tư tưởng và thiết chế tương ứng. Cơ sở hạ tầng giữ vai trò quyết định, kiến trúc thượng tầng tác động trở lại.'],
+          [/hình thái kinh tế.*xã hội|phương thức sản xuất|lịch sử.*tự nhiên/, 'Hình thái kinh tế – xã hội là xã hội ở một giai đoạn lịch sử nhất định, với kiểu quan hệ sản xuất phù hợp lực lượng sản xuất và kiến trúc thượng tầng tương ứng; sự phát triển tuân theo quy luật khách quan.'],
+          [/ý thức xã hội|tồn tại xã hội/, 'Tồn tại xã hội quyết định ý thức xã hội; ý thức xã hội có tính độc lập tương đối, có thể lạc hậu, vượt trước và tác động trở lại đời sống xã hội.'],
+          [/giai cấp|đấu tranh giai cấp/, 'Giai cấp khác nhau căn bản ở địa vị trong hệ thống sản xuất, quan hệ với tư liệu sản xuất, vai trò tổ chức lao động và cách hưởng thụ của cải. Đấu tranh giai cấp gắn với lợi ích đối lập.'],
+          [/nhà nước/, 'Nhà nước là bộ máy quyền lực chính trị đặc biệt nảy sinh khi xã hội phân chia giai cấp không thể tự điều hòa; không đồng nhất nhà nước với toàn xã hội.'],
+          [/dân tộc|thị tộc|bộ lạc|bộ tộc/, 'Phân biệt các hình thức cộng đồng theo tiêu chí lịch sử và quy mô: thị tộc, bộ lạc, bộ tộc, dân tộc. “Dân tộc” còn có thể chỉ tộc người hoặc cộng đồng quốc gia, tùy cách dùng trong đề.']
+        ];
+        const matched = rules.find(([pattern]) => pattern.test(source));
+        const lessonGuides = {
+          'Bài 1': 'Đối chiếu khái niệm, nguồn gốc, tiền đề và chức năng của triết học; không nhầm điều kiện lịch sử với tiền đề lý luận.',
+          'Bài 2': 'Bám vào định nghĩa vật chất, nguồn gốc và bản chất ý thức; phân biệt nguồn gốc tự nhiên với nguồn gốc xã hội.',
+          'Bài 3': 'Giữ đúng chiều quan hệ: vật chất quyết định, ý thức tác động trở lại thông qua thực tiễn.',
+          'Bài 4': 'Xác định đúng cặp phạm trù hoặc nguyên lý mà câu hỏi nêu, rồi đối chiếu định nghĩa và mối quan hệ giữa hai vế.',
+          'Bài 5': 'Gắn mỗi quy luật với từ khóa: lượng–chất là điểm nút/bước nhảy; mâu thuẫn là động lực; phủ định biện chứng có kế thừa.',
+          'Bài 6': 'Phân biệt nhận thức cảm tính với lý tính và nhớ đủ bốn vai trò của thực tiễn đối với nhận thức.',
+          'Bài 7': 'Tách yếu tố thuộc lực lượng sản xuất khỏi ba mặt của quan hệ sản xuất; chú ý vai trò quyết định của lực lượng sản xuất.',
+          'Bài 8': 'Phân biệt nền tảng kinh tế với kiến trúc thượng tầng và nhớ tồn tại xã hội quyết định ý thức xã hội.',
+          'Bài 9': 'Dựa vào tiêu chí trong định nghĩa để phân biệt giai cấp, nhà nước và các hình thức cộng đồng dân tộc.'
+        };
+        return matched?.[1] || lessonGuides[q.lesson_code] || 'Đối chiếu yêu cầu của câu với định nghĩa và tiêu chí trong bài học.';
+      }
+
+      getReviewTip(q) {
+        const prompt = (q.question || '').toLowerCase();
+        if (/sai|không đúng|ngoại trừ/.test(prompt)) return 'Câu hỏi yêu cầu tìm ý sai: khoanh từ phủ định trước, rồi kiểm tra từng lựa chọn xem lựa chọn nào trái với định nghĩa.';
+        if (q.type === 'multiple') return 'Đây là câu chọn nhiều: xét từng lựa chọn độc lập, chỉ chọn phương án tự nó đúng theo tiêu chí câu hỏi; đừng dừng lại sau khi tìm được một đáp án.';
+        if (q.type === 'matching') return 'Ghép theo định nghĩa hoặc từ khóa phân biệt trước; sau đó rà lại từng cặp để chắc rằng không chỉ ghép theo từ nghe quen.';
+        if (q.type === 'true_false') return 'Tách mệnh đề thành từng ý nhỏ và kiểm tra từng ý; chỉ cần một vế sai thì cả mệnh đề được đánh dấu Sai.';
+        const lessonTips = {
+          'Bài 1': 'Nhớ cụm “thực tiễn và nhu cầu thực tiễn”; khi hỏi tiền đề, tách tiền đề lý luận khỏi điều kiện kinh tế – xã hội.',
+          'Bài 2': 'Với vật chất, tìm dấu hiệu “tồn tại khách quan”; với ý thức, nhớ bộ óc + thế giới khách quan và lao động + ngôn ngữ.',
+          'Bài 3': 'Tự hỏi hai câu: cái gì quyết định? ý thức tác động bằng con đường nào? Đáp án đúng giữ cả hai vế và nhắc đến thực tiễn.',
+          'Bài 4': 'Nhận diện cặp khái niệm trong câu trước; dùng đúng định nghĩa của từng vế để loại phương án tráo vai.',
+          'Bài 5': 'Tìm từ khóa của quy luật: tích lũy/điểm nút/bước nhảy; mặt đối lập/đấu tranh; hoặc phủ định/kế thừa.',
+          'Bài 6': 'Nếu đề hỏi vai trò thực tiễn, rà đủ cơ sở, động lực, mục đích và tiêu chuẩn kiểm tra chân lý.',
+          'Bài 7': 'Nhớ quan hệ sản xuất có ba mặt: sở hữu, tổ chức quản lý, phân phối; người lao động và công cụ thuộc lực lượng sản xuất.',
+          'Bài 8': 'Cơ sở hạ tầng là quan hệ sản xuất; kiến trúc thượng tầng là tư tưởng và thiết chế. Đừng đảo chiều quyết định.',
+          'Bài 9': 'Gạch chân phạm vi “tộc người” hay “quốc gia – dân tộc”, và tiêu chí địa vị sản xuất khi câu hỏi nói về giai cấp.'
+        };
+        return lessonTips[q.lesson_code] || 'Gạch chân từ khóa trong câu hỏi, rồi đối chiếu đúng định nghĩa trước khi chọn.';
+      }
+
       showExplanation(q) {
         const answers = this.state.userAnswers[q.id] || [];
         const userChoice = q.type === 'true_false'
           ? q.statements.map((_, i) => answers.find(x => x.startsWith(`${i}:`))?.split(':')[1] || 'Chưa chọn').map((x, i) => `${i + 1}. ${x}`).join(' · ')
           : q.type === 'matching'
             ? q.matching_items.map((_, i) => { const key = answers.find(x => x.startsWith(`${i}:`))?.split(':')[1]; const selected = q.matching_options.find(x => x.key === key)?.text || 'Chưa chọn'; return `${i + 1}. ${q.matching_layout === 'columns' ? selected.split(':')[0] : selected}`; }).join(' · ')
-            : answers.sort().join(', ');
+            : answers.map(key => { const option = (q.options || []).find(item => item.key === key); return option ? `${key}. ${option.text}` : key; }).join('<br>');
         const correctChoice = q.type === 'true_false'
           ? q.statements.map((item, i) => `${i + 1}. ${item.answer}`).join(' · ')
           : q.type === 'matching'
@@ -1481,23 +1597,9 @@
         const content = document.getElementById('explanationContent');
 
         box.classList.remove('hidden');
-        const lessonTips = {
-          'Bài 1': 'Mẹo: nhớ triết học Mác – Lênin hình thành từ điều kiện kinh tế – xã hội, tiền đề lý luận và thực tiễn cách mạng; đừng quy về ý muốn riêng của một cá nhân.',
-          'Bài 2': 'Mẹo: với cặp vật chất – ý thức, vật chất có trước và quyết định; ý thức phản ánh thế giới vật chất. Cẩn thận phương án đảo chiều quan hệ này.',
-          'Bài 3': 'Mẹo: khi vận dụng mối quan hệ vật chất – ý thức, xác định điều kiện khách quan trước, rồi mới nói đến vai trò chủ động của ý thức; tránh tuyệt đối hóa một phía.',
-          'Bài 4': 'Mẹo: phân biệt các phạm trù bằng câu hỏi chúng phản ánh điều gì (cái riêng/cái chung, nguyên nhân/kết quả, bản chất/hiện tượng); đừng chọn chỉ vì từ ngữ nghe gần giống.',
-          'Bài 5': 'Mẹo: lượng – chất nói về tích lũy và bước nhảy; mâu thuẫn là động lực phát triển; phủ định biện chứng có kế thừa. Gắn mỗi quy luật với từ khóa riêng.',
-          'Bài 6': 'Mẹo: thực tiễn vừa là cơ sở, động lực, mục đích của nhận thức, vừa là tiêu chuẩn kiểm nghiệm chân lý. Nhớ đủ các vai trò khi câu hỏi yêu cầu chọn nhiều.',
-          'Bài 7': 'Mẹo: khi xét lực lượng sản xuất và quan hệ sản xuất, phân biệt yếu tố con người/công cụ lao động với quan hệ sở hữu, tổ chức quản lý và phân phối.',
-          'Bài 8': 'Mẹo: phân tích xã hội từ nền tảng kinh tế (cơ sở hạ tầng) và các thiết chế, tư tưởng tương ứng (kiến trúc thượng tầng); chú ý chiều tác động qua lại.',
-          'Bài 9': 'Mẹo: với giai cấp, dân tộc và nhà nước, bám vào tiêu chí định nghĩa trong câu hỏi (quan hệ sản xuất, lãnh thổ/ngôn ngữ/văn hóa, hoặc quyền lực chính trị), tránh đánh đồng các khái niệm.'
-        };
-        const lesson = String(q.lesson_code || '').replace(/\s+/g, ' ').trim();
         const sourceExplanation = (q.explanation || '').trim();
-        const explanationHtml = sourceExplanation
-          ? `<div class="mt-2"><b>Giải thích:</b> ${sourceExplanation.replace(/\n/g, '<br>')}</div>`
-          : `<div class="mt-2"><b>Giải thích:</b> Đối chiếu nội dung câu hỏi với đáp án đúng được nêu ở trên. ${lessonTips[lesson] ? 'Dùng từ khóa trong mẹo để nhận ra tiêu chí phân biệt.' : 'Xác định khái niệm hoặc mối quan hệ mà câu hỏi đang kiểm tra trước khi loại phương án.'}</div>`;
-        const tipHtml = `<div class="mt-2"><b>Mẹo ôn:</b> ${lessonTips[lesson] || 'Gạch chân từ khóa như “bản chất”, “vai trò”, “nguyên nhân” hoặc “đặc điểm”; loại phương án sai tiêu chí trước, rồi mới so sánh các phương án còn lại.'}</div>`;
+        const explanationHtml = `<div class="mt-2"><b>Giải thích:</b> ${sourceExplanation ? `${sourceExplanation.replace(/\n/g, '<br>')}<br>` : ''}<b>Trọng tâm câu này:</b> ${this.getReviewRationale(q)}</div>`;
+        const tipHtml = `<div class="mt-2"><b>Mẹo khi sai:</b> ${this.getReviewTip(q)}</div>`;
 
         if (isCorrect) {
           box.className = 'p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900';
