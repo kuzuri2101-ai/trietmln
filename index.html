@@ -1355,7 +1355,7 @@
         }).join('');
 
         const expBox = document.getElementById('explanationBox');
-        if (isPractice && this.state.checkedQuestions && this.state.checkedQuestions[q.id]) {
+        if ((isPractice && this.state.checkedQuestions && this.state.checkedQuestions[q.id]) || isExamDone) {
           this.showExplanation(q);
         } else {
           expBox.classList.add('hidden');
@@ -1470,7 +1470,10 @@
               const option = q.matching_options.find(choice => choice.key === key);
               return `${i + 1}. ${option?.text || item.answer}`;
             }).join(' · ')
-            : [...q.correct].sort().join(', ');
+          : [...q.correct].sort().map(key => {
+            const option = (q.options || []).find(item => item.key === key);
+            return option ? `${key}. ${option.text}` : key;
+          }).join('<br>');
         const isCorrect = this.isAnswerCorrect(q, answers);
 
         const box = document.getElementById('explanationBox');
@@ -1478,14 +1481,32 @@
         const content = document.getElementById('explanationContent');
 
         box.classList.remove('hidden');
+        const lessonTips = {
+          'Bài 1': 'Mẹo: nhớ triết học Mác – Lênin hình thành từ điều kiện kinh tế – xã hội, tiền đề lý luận và thực tiễn cách mạng; đừng quy về ý muốn riêng của một cá nhân.',
+          'Bài 2': 'Mẹo: với cặp vật chất – ý thức, vật chất có trước và quyết định; ý thức phản ánh thế giới vật chất. Cẩn thận phương án đảo chiều quan hệ này.',
+          'Bài 3': 'Mẹo: khi vận dụng mối quan hệ vật chất – ý thức, xác định điều kiện khách quan trước, rồi mới nói đến vai trò chủ động của ý thức; tránh tuyệt đối hóa một phía.',
+          'Bài 4': 'Mẹo: phân biệt các phạm trù bằng câu hỏi chúng phản ánh điều gì (cái riêng/cái chung, nguyên nhân/kết quả, bản chất/hiện tượng); đừng chọn chỉ vì từ ngữ nghe gần giống.',
+          'Bài 5': 'Mẹo: lượng – chất nói về tích lũy và bước nhảy; mâu thuẫn là động lực phát triển; phủ định biện chứng có kế thừa. Gắn mỗi quy luật với từ khóa riêng.',
+          'Bài 6': 'Mẹo: thực tiễn vừa là cơ sở, động lực, mục đích của nhận thức, vừa là tiêu chuẩn kiểm nghiệm chân lý. Nhớ đủ các vai trò khi câu hỏi yêu cầu chọn nhiều.',
+          'Bài 7': 'Mẹo: khi xét lực lượng sản xuất và quan hệ sản xuất, phân biệt yếu tố con người/công cụ lao động với quan hệ sở hữu, tổ chức quản lý và phân phối.',
+          'Bài 8': 'Mẹo: phân tích xã hội từ nền tảng kinh tế (cơ sở hạ tầng) và các thiết chế, tư tưởng tương ứng (kiến trúc thượng tầng); chú ý chiều tác động qua lại.',
+          'Bài 9': 'Mẹo: với giai cấp, dân tộc và nhà nước, bám vào tiêu chí định nghĩa trong câu hỏi (quan hệ sản xuất, lãnh thổ/ngôn ngữ/văn hóa, hoặc quyền lực chính trị), tránh đánh đồng các khái niệm.'
+        };
+        const lesson = String(q.lesson_code || '').replace(/\s+/g, ' ').trim();
+        const sourceExplanation = (q.explanation || '').trim();
+        const explanationHtml = sourceExplanation
+          ? `<div class="mt-2"><b>Giải thích:</b> ${sourceExplanation.replace(/\n/g, '<br>')}</div>`
+          : `<div class="mt-2"><b>Giải thích:</b> Đối chiếu nội dung câu hỏi với đáp án đúng được nêu ở trên. ${lessonTips[lesson] ? 'Dùng từ khóa trong mẹo để nhận ra tiêu chí phân biệt.' : 'Xác định khái niệm hoặc mối quan hệ mà câu hỏi đang kiểm tra trước khi loại phương án.'}</div>`;
+        const tipHtml = `<div class="mt-2"><b>Mẹo ôn:</b> ${lessonTips[lesson] || 'Gạch chân từ khóa như “bản chất”, “vai trò”, “nguyên nhân” hoặc “đặc điểm”; loại phương án sai tiêu chí trước, rồi mới so sánh các phương án còn lại.'}</div>`;
+
         if (isCorrect) {
           box.className = 'p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900';
           title.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 text-base"></i> Chính xác!';
-          content.innerHTML = `Đáp án đúng là: <b>${correctChoice}</b>. Bạn đã nắm rất tốt ý này!`;
+          content.innerHTML = `Đáp án đúng là: <b>${correctChoice}</b>.${explanationHtml}${tipHtml}`;
         } else {
           box.className = 'p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-900';
           title.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-600 text-base"></i> Chưa chính xác!';
-          content.innerHTML = `Bạn chọn: <b>${userChoice || 'Chưa chọn'}</b>. Đáp án đúng là: <b class="text-rose-700">${correctChoice}</b>. Câu này vẫn nằm trong mục Ôn kĩ để bạn luyện tiếp.`;
+          content.innerHTML = `Bạn chọn: <b>${userChoice || 'Chưa chọn'}</b>. Đáp án đúng là: <b class="text-rose-700">${correctChoice}</b>.${explanationHtml}${tipHtml}`;
         }
       }
 
@@ -1518,10 +1539,16 @@
         const matrix = document.getElementById('questionMatrix');
         matrix.innerHTML = this.state.activeQuestions.map((q, idx) => {
           const hasAnswered = (this.state.userAnswers[q.id] || []).length > 0;
+          const isExamDone = this.state.isExamSubmitted;
+          const isCorrect = isExamDone && this.isAnswerCorrect(q, this.state.userAnswers[q.id] || []);
           const isCurrent = idx === this.state.currentIndex;
 
           let btnClass = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
-          if (hasAnswered) {
+          if (isExamDone && !isCorrect) {
+            btnClass = 'bg-rose-600 text-white border border-rose-700 font-bold hover:bg-rose-700';
+          } else if (isExamDone && isCorrect) {
+            btnClass = 'bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold';
+          } else if (hasAnswered) {
             btnClass = 'bg-indigo-100 text-indigo-700 font-bold border border-indigo-200';
           }
           if (isCurrent) {
