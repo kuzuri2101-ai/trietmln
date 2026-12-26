@@ -120,17 +120,17 @@
       <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-900 via-indigo-800 to-purple-900 text-white p-6 sm:p-10 shadow-xl">
         <div class="relative z-10 max-w-2xl">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 mb-3">
-            <i class="fa-solid fa-book-bookmark"></i> Bộ ngân hàng đề 8 Bài - 240 Câu
+            <i class="fa-solid fa-book-bookmark"></i> Bộ ngân hàng đề 9 Bài - 270 Câu
           </span>
           <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
             Chinh phục điểm A môn Triết học
           </h2>
           <p class="text-indigo-200 text-sm sm:text-base mb-6 leading-relaxed">
-            Hệ thống hóa toàn bộ 8 bài trắc nghiệm với 4 chế độ luyện tập chuyên sâu: theo từng chuyên đề, thi thử áp lực thời gian, ghi nhớ câu sai và tra cứu cấp tốc.
+            Hệ thống hóa toàn bộ 9 bài trắc nghiệm với 4 chế độ luyện tập chuyên sâu: theo từng chuyên đề, thi thử áp lực thời gian, ghi nhớ câu sai và tra cứu cấp tốc.
           </p>
           <div class="flex flex-wrap gap-3">
             <button onclick="app.startMockExam()" class="px-5 py-3 rounded-xl bg-white text-indigo-950 font-bold text-sm shadow hover:bg-indigo-50 transition flex items-center gap-2">
-              <i class="fa-solid fa-play text-indigo-600"></i> Thi thử ngay (40 câu)
+              <i class="fa-solid fa-play text-indigo-600"></i> Thi thử ngay (60 câu)
             </button>
             <button onclick="app.scrollToModes()" class="px-5 py-3 rounded-xl bg-indigo-700/50 hover:bg-indigo-700 text-white font-semibold text-sm border border-indigo-400/30 transition flex items-center gap-2">
               <i class="fa-solid fa-compass"></i> Khám phá 4 chế độ
@@ -218,7 +218,7 @@
               </div>
               <h4 class="text-base font-bold text-slate-800 mb-1">2. Thi Thử Tổng Hợp</h4>
               <p class="text-xs text-slate-500 leading-relaxed mb-4">
-                Mô phỏng phòng thi thật: 40 câu ngẫu nhiên từ 8 bài, đếm ngược 40 phút, chấm điểm & xếp loại.
+                Mô phỏng phòng thi thật: 60 câu ngẫu nhiên, chia đều từ 9 bài, đếm ngược 50 phút, chấm điểm & xếp loại.
               </p>
             </div>
             <button onclick="app.startMockExam()" class="w-full py-2.5 px-4 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white font-semibold rounded-xl text-xs transition flex items-center justify-center gap-2">
@@ -488,7 +488,7 @@
           <button onclick="app.showHome()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 mb-1">
             <i class="fa-solid fa-arrow-left"></i> Quay lại trang chủ
           </button>
-          <h2 class="text-2xl font-bold text-slate-900">Tra Cứu Nhanh Toàn Bộ 240 Câu</h2>
+          <h2 class="text-2xl font-bold text-slate-900">Tra Cứu Nhanh Toàn Bộ 270 Câu</h2>
           <p class="text-xs text-slate-500">Tìm kiếm từ khóa, khái niệm hoặc lọc theo từng bài học.</p>
         </div>
 
@@ -637,7 +637,7 @@
           currentIndex: 0,
           userAnswers: {},
           isExamSubmitted: false,
-          examTimeRemaining: 40 * 60,
+          examTimeRemaining: 50 * 60,
           examTimerId: null,
           examStartTime: null
         };
@@ -1009,12 +1009,30 @@
       }
 
       startMockExam() {
-        const shuffled = [...this.questions].sort(() => 0.5 - Math.random());
-        const selected = shuffled.slice(0, 40);
+        const shuffle = items => {
+          const result = [...items];
+          for (let i = result.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [result[i], result[j]] = [result[j], result[i]];
+          }
+          return result;
+        };
+        const lessonPools = Array.from({ length: 9 }, (_, index) => {
+          const code = `B\u00e0i ${index + 1}`;
+          return { code, questions: shuffle(this.questions.filter(q => q.lesson_code === code)) };
+        });
+        if (lessonPools.some(lesson => lesson.questions.length < 6)) {
+          alert('Ng\u00e2n h\u00e0ng c\u00e2u h\u1ecfi ch\u01b0a \u0111\u1ee7 c\u00e2u \u1edf c\u1ea3 9 b\u00e0i \u0111\u1ec3 t\u1ea1o \u0111\u1ec1 thi th\u1eed.');
+          return;
+        }
+        const extraLessons = new Set(shuffle(lessonPools).slice(0, 6).map(lesson => lesson.code));
+        const selected = lessonPools.flatMap(lesson =>
+          lesson.questions.slice(0, 6 + (extraLessons.has(lesson.code) ? 1 : 0))
+        );
         this.setupQuiz({
           mode: 'mock',
-          title: 'Thi thử tổng hợp',
-          questions: selected,
+          title: 'Thi th\u1eed t\u1ed5ng h\u1ee3p',
+          questions: shuffle(selected),
           instantCheck: false,
           timed: true
         });
@@ -1070,7 +1088,7 @@
           submitBtn.classList.remove('hidden');
           checkAnsBtn.classList.add('hidden');
           modeIndicator.innerText = "Chế độ thi tính giờ";
-          this.startExamTimer(40 * 60);
+          this.startExamTimer(50 * 60);
         } else {
           timerBox.classList.add('hidden');
           submitBtn.classList.add('hidden');
@@ -1096,7 +1114,7 @@
 
           if (this.state.examTimeRemaining <= 0) {
             clearInterval(this.state.examTimerId);
-            alert("Đã hết 40 phút làm bài! Hệ thống tự động nộp bài.");
+            alert("Đã hết 50 phút làm bài! Hệ thống tự động nộp bài.");
             this.finishExam();
           }
           this.state.examTimeRemaining--;
