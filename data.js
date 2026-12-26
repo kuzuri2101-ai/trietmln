@@ -8212,7 +8212,7 @@ const TRIET_QUESTIONS = [
     "lesson_code": "Bài 7",
     "lesson_title": "Chủ nghĩa duy vật lịch sử (Quy luật QHSX & LLSX, CSHT & KTTT)",
     "num": 25,
-    "question": "Sự phát triển của chính trị, pháp luật, triết học, tôn giáo, văn học, nghệ thuật, v.v. đều dựa trên cơ sở __Sự phát triển kinh tế____. Nhưng tất cả chúng cũng có ảnh hưởng lẫn nhau và ảnh hưởng đến cơ sở kinh tế”",
+    "question": "Sự phát triển của chính trị, pháp luật, triết học, tôn giáo, văn học, nghệ thuật, v.v. đều dựa trên cơ sở ____. Nhưng tất cả chúng cũng có ảnh hưởng lẫn nhau và ảnh hưởng đến cơ sở kinh tế”",
     "type": "matching",
     "options": [
       {
@@ -8229,7 +8229,7 @@ const TRIET_QUESTIONS = [
     ],
     "explanation": "",
     "raw_lines": [
-      "Câu 25: Sự phát triển của chính trị, pháp luật, triết học, tôn giáo, văn học, nghệ thuật, v.v. đều dựa trên cơ sở __Sự phát triển kinh tế____. Nhưng tất cả chúng cũng có ảnh hưởng lẫn nhau và ảnh hưởng đến cơ sở kinh tế”"
+      "Câu 25: Sự phát triển của chính trị, pháp luật, triết học, tôn giáo, văn học, nghệ thuật, v.v. đều dựa trên cơ sở ____. Nhưng tất cả chúng cũng có ảnh hưởng lẫn nhau và ảnh hưởng đến cơ sở kinh tế”"
     ],
     "matching_items": [
       {
